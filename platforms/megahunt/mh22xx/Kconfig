@@ -1,0 +1,121 @@
+# platforms/megahunt/mh22xx/Kconfig
+#
+# MH22xx Series Configuration
+#
+
+comment "MH22xx Series Configuration"
+
+choice
+    prompt "MH22xx Chip Variant"
+    default MH22D3MRU
+
+config MH22D3CSU
+    bool "MH22D3CSU (48-pin, 512K Flash)"
+    ---help---
+        QFN48 package, 512K Flash, 64K SRAM
+
+config MH22D3MSU
+    bool "MH22D3MSU (48-pin, 1024K Flash)"
+    ---help---
+        QFN48 package, 1024K Flash, 64K SRAM
+
+config MH22D3CRU
+    bool "MH22D3CRU (64-pin, 512K Flash)"
+    ---help---
+        QFN64 package, 512K Flash, 64K SRAM
+
+config MH22D3MRU
+    bool "MH22D3MRU (64-pin, 1024K Flash)"
+    ---help---
+        QFN64 package, 1024K Flash, 64K SRAM
+
+endchoice
+
+config MH22XX_CHIP_NAME
+    string
+    default "mh22d3csu" if MH22D3CSU
+    default "mh22d3msu" if MH22D3MSU
+    default "mh22d3cru" if MH22D3CRU
+    default "mh22d3mru" if MH22D3MRU
+
+menu "MH22xx Peripheral Support"
+
+config MH22XX_UART
+    bool "USART/UART"
+    default n
+    select UART_SERIALDRIVER
+    select SCHED_HPWORK
+
+config MH22XX_USART1
+    bool "USART1"
+    default n
+    depends on MH22XX_UART
+
+config MH22XX_USART2
+    bool "USART2"
+    default n
+    depends on MH22XX_UART
+
+config MH22XX_USART3
+    bool "USART3"
+    default n
+    depends on MH22XX_UART
+
+config MH22XX_UART4
+    bool "UART4"
+    default n
+    depends on MH22XX_UART
+
+config MH22XX_UART5
+    bool "UART5"
+    default n
+    depends on MH22XX_UART
+
+config MH22XX_SPI
+    bool "SPI"
+    default n
+
+config MH22XX_I2C
+    bool "I2C"
+    default n
+
+config MH22XX_DMA
+    bool "DMA"
+    default n
+
+config MH22XX_ADC
+    bool "ADC"
+    default n
+
+config MH22XX_DAC
+    bool "DAC"
+    default n
+
+config MH22XX_CAN
+    bool "CAN"
+    default n
+
+config MH22XX_USB
+    bool "USB"
+    default n
+
+config MH22XX_GPIO
+    bool "GPIO"
+    default n
+
+config MH22XX_WDOG
+    bool "Watchdog"
+    default n
+
+config MH22XX_RTC
+    bool "RTC"
+    default n
+
+config MH22XX_DSP
+    bool "FPU/DSP Co-processor"
+    default n
+    ---help---
+        Enable the proprietary FPU/DSP hardware co-processor at 0x50061000.
+        This is NOT the standard ARM FPU - it uses AEABI stubs for float ops.
+
+endmenu

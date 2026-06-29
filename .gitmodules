@@ -1,0 +1,6 @@
+[submodule "nuttx"]
+	path = nuttx
+	url = https://github.com/apache/nuttx.git
+[submodule "reference/mh22xx_arm2d"]
+	path = reference/mh22xx_arm2d
+	url = https://gitee.com/huangembed/mh22xx_arm2d.git

@@ -1,0 +1,29 @@
+# platforms/megahunt/mh22xx/Make.defs
+#
+# MH22xx Chip Make Definitions
+#
+
+include armv7-m/Make.defs
+
+# Source files for the MH22xx chip
+
+CHIP_CSRCS  = mh22xx_start.c
+CHIP_CSRCS += mh22xx_irq.c
+CHIP_CSRCS += mh22xx_serial.c
+CHIP_CSRCS += mh22xx_lowputc.c
+CHIP_CSRCS += mh22xx_clockconfig.c
+CHIP_CSRCS += mh22xx_dsp.c
+
+# Idle task - use custom if configured, otherwise use default
+ifneq ($(CONFIG_ARCH_IDLE_CUSTOM),y)
+CHIP_CSRCS += mh22xx_idle.c
+endif
+
+# Tickless mode - skip timerisr if enabled
+ifneq ($(CONFIG_SCHED_TICKLESS),y)
+CHIP_CSRCS += mh22xx_timerisr.c
+endif
+
+# Include path for chip-specific headers
+CHIPDIR = platforms/megahunt/mh22xx
+CHIPINCDIR = $(TOPDIR)/$(CHIPDIR)/include

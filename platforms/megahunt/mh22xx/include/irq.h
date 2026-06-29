@@ -1,0 +1,94 @@
+#ifndef __ARCH_ARM_INCLUDE_MH22XX_IRQ_H
+#define __ARCH_ARM_INCLUDE_MH22XX_IRQ_H
+
+/****************************************************************************
+ * Pre-processor Definitions
+ ****************************************************************************/
+
+/* MH22xx IRQ numbers - from MEGAHUNT SDK */
+
+/* Cortex-M3 Processor Exceptions Numbers */
+#define MH22XX_IRQ_RESERVED(n)       (n)
+#define MH22XX_IRQ_NMI              -14
+#define MH22XX_IRQ_MEMFAULT         -12
+#define MH22XX_IRQ_BUSFAULT         -11
+#define MH22XX_IRQ_USAGEFAULT       -10
+#define MH22XX_IRQ_SVCALL           -5
+#define MH22XX_IRQ_DBGMONITOR       -4
+#define MH22XX_IRQ_PENDSV           -2
+#define MH22XX_IRQ_SYSTICK          -1
+
+/* External interrupts start at vector 16 */
+#define MH22XX_IRQ_EXTINT(n)        (16 + (n))
+
+/* 71 chip-specific peripheral interrupts */
+#define MH22XX_IRQ_WWDG             MH22XX_IRQ_EXTINT(0)
+#define MH22XX_IRQ_PVD              MH22XX_IRQ_EXTINT(1)
+#define MH22XX_IRQ_TAMPER           MH22XX_IRQ_EXTINT(2)
+#define MH22XX_IRQ_RTC              MH22XX_IRQ_EXTINT(3)
+#define MH22XX_IRQ_FLASH            MH22XX_IRQ_EXTINT(4)
+#define MH22XX_IRQ_RCC              MH22XX_IRQ_EXTINT(5)
+#define MH22XX_IRQ_EXTI0            MH22XX_IRQ_EXTINT(6)
+#define MH22XX_IRQ_EXTI1            MH22XX_IRQ_EXTINT(7)
+#define MH22XX_IRQ_EXTI2            MH22XX_IRQ_EXTINT(8)
+#define MH22XX_IRQ_EXTI3            MH22XX_IRQ_EXTINT(9)
+#define MH22XX_IRQ_EXTI4            MH22XX_IRQ_EXTINT(10)
+#define MH22XX_IRQ_DMA1_CH1         MH22XX_IRQ_EXTINT(11)
+#define MH22XX_IRQ_DMA1_CH2         MH22XX_IRQ_EXTINT(12)
+#define MH22XX_IRQ_DMA1_CH3         MH22XX_IRQ_EXTINT(13)
+#define MH22XX_IRQ_DMA1_CH4         MH22XX_IRQ_EXTINT(14)
+#define MH22XX_IRQ_DMA1_CH5         MH22XX_IRQ_EXTINT(15)
+#define MH22XX_IRQ_DMA1_CH6         MH22XX_IRQ_EXTINT(16)
+#define MH22XX_IRQ_DMA1_CH7         MH22XX_IRQ_EXTINT(17)
+#define MH22XX_IRQ_ADC1_2           MH22XX_IRQ_EXTINT(18)
+#define MH22XX_IRQ_USB_HP_CAN_TX    MH22XX_IRQ_EXTINT(19)
+#define MH22XX_IRQ_USB_LP_CAN_RX0   MH22XX_IRQ_EXTINT(20)
+#define MH22XX_IRQ_CAN1_RX1         MH22XX_IRQ_EXTINT(21)
+#define MH22XX_IRQ_CAN1_SCE         MH22XX_IRQ_EXTINT(22)
+#define MH22XX_IRQ_EXTI9_5          MH22XX_IRQ_EXTINT(23)
+#define MH22XX_IRQ_TIM1_BRK         MH22XX_IRQ_EXTINT(24)
+#define MH22XX_IRQ_TIM1_UP          MH22XX_IRQ_EXTINT(25)
+#define MH22XX_IRQ_TIM1_TRG_COM     MH22XX_IRQ_EXTINT(26)
+#define MH22XX_IRQ_TIM1_CC          MH22XX_IRQ_EXTINT(27)
+#define MH22XX_IRQ_TIM2             MH22XX_IRQ_EXTINT(28)
+#define MH22XX_IRQ_TIM3             MH22XX_IRQ_EXTINT(29)
+#define MH22XX_IRQ_TIM4             MH22XX_IRQ_EXTINT(30)
+#define MH22XX_IRQ_I2C1_EV          MH22XX_IRQ_EXTINT(31)
+#define MH22XX_IRQ_I2C1_ER          MH22XX_IRQ_EXTINT(32)
+#define MH22XX_IRQ_I2C2_EV          MH22XX_IRQ_EXTINT(33)
+#define MH22XX_IRQ_I2C2_ER          MH22XX_IRQ_EXTINT(34)
+#define MH22XX_IRQ_SPI1             MH22XX_IRQ_EXTINT(35)
+#define MH22XX_IRQ_SPI2             MH22XX_IRQ_EXTINT(36)
+#define MH22XX_IRQ_USART1           MH22XX_IRQ_EXTINT(37)
+#define MH22XX_IRQ_USART2           MH22XX_IRQ_EXTINT(38)
+#define MH22XX_IRQ_USART3           MH22XX_IRQ_EXTINT(39)
+#define MH22XX_IRQ_EXTI15_10        MH22XX_IRQ_EXTINT(40)
+#define MH22XX_IRQ_RTC_ALARM        MH22XX_IRQ_EXTINT(41)
+#define MH22XX_IRQ_USB_WAKEUP       MH22XX_IRQ_EXTINT(42)
+#define MH22XX_IRQ_TIM8_BRK         MH22XX_IRQ_EXTINT(43)
+#define MH22XX_IRQ_TIM8_UP          MH22XX_IRQ_EXTINT(44)
+#define MH22XX_IRQ_TIM8_TRG_COM     MH22XX_IRQ_EXTINT(45)
+#define MH22XX_IRQ_TIM8_CC          MH22XX_IRQ_EXTINT(46)
+#define MH22XX_IRQ_ADC3             MH22XX_IRQ_EXTINT(47)
+#define MH22XX_IRQ_FSMC             MH22XX_IRQ_EXTINT(48)
+#define MH22XX_IRQ_SDIO             MH22XX_IRQ_EXTINT(49)
+#define MH22XX_IRQ_TIM5             MH22XX_IRQ_EXTINT(50)
+#define MH22XX_IRQ_SPI3             MH22XX_IRQ_EXTINT(51)
+#define MH22XX_IRQ_UART4            MH22XX_IRQ_EXTINT(52)
+#define MH22XX_IRQ_UART5            MH22XX_IRQ_EXTINT(53)
+#define MH22XX_IRQ_TIM6             MH22XX_IRQ_EXTINT(54)
+#define MH22XX_IRQ_TIM7             MH22XX_IRQ_EXTINT(55)
+#define MH22XX_IRQ_DMA2_CH1         MH22XX_IRQ_EXTINT(56)
+#define MH22XX_IRQ_DMA2_CH2         MH22XX_IRQ_EXTINT(57)
+#define MH22XX_IRQ_DMA2_CH3         MH22XX_IRQ_EXTINT(58)
+#define MH22XX_IRQ_DMA2_CH4_5       MH22XX_IRQ_EXTINT(59)
+#define MH22XX_IRQ_QUADSPI          MH22XX_IRQ_EXTINT(60)
+#define MH22XX_IRQ_SYMC             MH22XX_IRQ_EXTINT(68)
+#define MH22XX_IRQ_TRNG             MH22XX_IRQ_EXTINT(69)
+#define MH22XX_IRQ_SENSOR           MH22XX_IRQ_EXTINT(70)
+
+#define MH22XX_NEXTINT              71
+#define MH22XX_IRQ_NVECTORS         (MH22XX_IRQ_EXTINT(0) + MH22XX_NEXTINT)
+#define NR_IRQS                     MH22XX_IRQ_NVECTORS
+
+#endif /* __ARCH_ARM_INCLUDE_MH22XX_IRQ_H */

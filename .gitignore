@@ -1,0 +1,30 @@
+# Build outputs
+build/
+*.o
+*.d
+*.elf
+*.hex
+*.bin
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# NuttX build artifacts
+nuttx/.config
+nuttx/include/nuttx/config.h
+nuttx/include/nuttx/version.h
+nuttx/arch/arm/src/chip
+nuttx/include/arch/chip
+nuttx/arch/dummy/Kconfig
+nuttx/boards/dummy/Kconfig
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Documentation build
+docs/_build/
