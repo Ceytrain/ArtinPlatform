@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArtinMicro 开发平台 - 项目报告</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; background: #f5f5f5; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        header { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: white; padding: 40px 0; text-align: center; }
+        header h1 { font-size: 2.5em; margin-bottom: 10px; }
+        header p { font-size: 1.2em; opacity: 0.9; }
+        .section { background: white; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin: 20px 0; padding: 30px; }
+        .section h2 { color: #1a1a2e; font-size: 1.8em; margin-bottom: 20px; border-bottom: 3px solid #007bff; padding-bottom: 10px; }
+        .section h3 { color: #16213e; font-size: 1.4em; margin: 20px 0 10px; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #f8f9fa; font-weight: 600; }
+        tr:hover { background: #f5f5f5; }
+        .badge { display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 0.85em; font-weight: 500; }
+        .badge-success { background: #d4edda; color: #155724; }
+        .badge-warning { background: #fff3cd; color: #856404; }
+        .badge-info { background: #d1ecf1; color: #0c5460; }
+        .badge-primary { background: #cce5ff; color: #004085; }
+        .architecture { background: #f8f9fa; border-left: 4px solid #007bff; padding: 20px; margin: 15px 0; font-family: monospace; white-space: pre; overflow-x: auto; }
+        .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin: 20px 0; }
+        .feature-card { background: #f8f9fa; border-radius: 8px; padding: 20px; border-left: 4px solid #007bff; }
+        .feature-card h4 { color: #007bff; margin-bottom: 10px; }
+        .timeline { position: relative; padding: 20px 0; }
+        .timeline-item { position: relative; padding: 10px 0 10px 30px; border-left: 3px solid #007bff; }
+        .timeline-item:before { content: ''; position: absolute; left: -8px; top: 15px; width: 12px; height: 12px; background: #007bff; border-radius: 50%; }
+        .timeline-item.completed:before { background: #28a745; }
+        .timeline-item.in-progress:before { background: #ffc107; }
+        code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; font-family: 'Consolas', monospace; }
+        pre { background: #2d2d2d; color: #f8f8f2; padding: 15px; border-radius: 5px; overflow-x: auto; margin: 10px 0; }
+        .highlight { background: #fffacd; padding: 2px 4px; }
+        footer { text-align: center; padding: 30px; color: #666; }
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        @media (max-width: 768px) { .two-col { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>ArtinMicro 开发平台</h1>
+        <p>基于 NuttX RTOS 的芯片无关开发平台</p>
+        <p>报告生成时间：2026-06-30</p>
+    </header>
+
+    <div class="container">
+        <!-- 项目概述 -->
+        <div class="section">
+            <h2>1. 项目概述</h2>
+            <p>ArtinMicro 开发平台是一个基于 NuttX RTOS 构建的芯片无关开发框架，旨在为 MEGAHUNT MH22xx 系列芯片提供完整的开发支持。平台采用分层架构设计，同时支持传统 SDK 开发和低代码平台开发两种模式。</p>
+            
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>芯片无关性</h4>
+                    <p>同一套 API 在不同芯片上通用，用户代码无需修改即可迁移</p>
+                </div>
+                <div class="feature-card">
+                    <h4>双模式开发</h4>
+                    <p>支持 SDK 用户（详细配置）和低代码用户（一行配置）</p>
+                </div>
+                <div class="feature-card">
+                    <h4>组件化架构</h4>
+                    <p>借鉴 ESP-IDF 设计，每个功能模块独立封装</p>
+                </div>
+                <div class="feature-card">
+                    <h4>NuttX 生态</h4>
+                    <p>基于 NuttX RTOS，获得 POSIX 兼容性和丰富驱动支持</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 公司信息 -->
+        <div class="section">
+            <h2>2. 公司与产品信息</h2>
+            <div class="two-col">
+                <div>
+                    <h3>公司信息</h3>
+                    <table>
+                        <tr><td><strong>公司名称</strong></td><td>ArtinMicro</td></tr>
+                        <tr><td><strong>芯片厂商</strong></td><td>MEGAHUNT</td></tr>
+                        <tr><td><strong>芯片系列</strong></td><td>MH22xx</td></tr>
+                    </table>
+                </div>
+                <div>
+                    <h3>MH22xx 芯片规格</h3>
+                    <table>
+                        <tr><td><strong>内核</strong></td><td>ARM Cortex-M3</td></tr>
+                        <tr><td><strong>最高主频</strong></td><td>216MHz</td></tr>
+                        <tr><td><strong>Flash</strong></td><td>512K / 1024K</td></tr>
+                        <tr><td><strong>SRAM</strong></td><td>64K</td></tr>
+                        <tr><td><strong>外设</strong></td><td>UARTx5, SPIx3, I2Cx2, CAN, USB, ADCx3, DACx2</td></tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 项目架构 -->
+        <div class="section">
+            <h2>3. 项目架构</h2>
+            <h3>目录结构</h3>
+            <div class="architecture">ArtinFramework/
+├── nuttx/                    # NuttX 源码 (git submodule)
+├── reference/                # 友商 SDK 参考 (git submodule)
+├── Docs/                     # 文档
+│   ├── MH22D3_Datasheet.pdf
+│   └── description/          # 项目报告
+├── platforms/                # 芯片平台层
+│   └── megahunt/
+│       └── mh22xx/           # MH22xx 芯片 BSP
+│           ├── include/      # 头文件
+│           │   ├── chip.h
+│           │   ├── irq.h
+│           │   └── hardware/ # 寄存器定义
+│           ├── *.c           # 驱动源码
+│           ├── Kconfig
+│           └── Make.defs
+├── board/                    # 板级支持包
+│   └── mh22d3mru-evb/        # MH22D3MRU 开发板
+│       ├── configs/nsh/
+│       ├── scripts/
+│       └── src/
+├── apps/                     # 应用示例
+├── components/               # 组件化模块 (规划中)
+│   ├── platform/
+│   ├── drivers/
+│   ├── frameworks/
+│   └── services/
+├── tools/                    # 工具链
+└── README.md</div>
+        </div>
+
+        <!-- API 设计 -->
+        <div class="section">
+            <h2>4. API 设计</h2>
+            <h3>分层 API 架构</h3>
+            <div class="architecture">┌─────────────────────────────────────────────────────┐
+│                    低代码平台层                       │
+│           一行代码配置，自动检测硬件                   │
+│         am_gpio_output(AM_PIN_PA5)                  │
+│         am_spi_master(AM_SPI1, 1000000)             │
+├─────────────────────────────────────────────────────┤
+│                    SDK 用户层                        │
+│           详细配置结构体，完全控制                     │
+│         am_gpio_init(&handle, &config)              │
+│         am_spi_init(&handle, &config)               │
+├─────────────────────────────────────────────────────┤
+│                    驱动实现层                        │
+│           硬件抽象，平台无关                          │
+└─────────────────────────────────────────────────────┘</div>
+
+            <h3>API 示例对比</h3>
+            <div class="two-col">
+                <div>
+                    <h4>低代码平台风格（一行配置）</h4>
+<pre><code>// 输出模式，一个 API 完成所有配置
+am_gpio_t led = am_gpio_output(AM_PIN_PA5);
+
+// 使用
+am_gpio_write(led, 1);
+
+// SPI 主设备
+am_spi_t spi = am_spi_master(AM_SPI1, 1000000,
+    AM_PIN_PA5, AM_PIN_PA6, AM_PIN_PA7);</code></pre>
+                </div>
+                <div>
+                    <h4>SDK 风格（详细配置）</h4>
+<pre><code>// 配置结构体
+am_gpio_config_t config = {
+    .pin = AM_PIN_PA5,
+    .mode = AM_GPIO_OUTPUT_PP,
+    .pull = AM_GPIO_PULL_NONE,
+    .speed = AM_GPIO_SPEED_HIGH,
+};
+
+// 初始化
+am_gpio_t gpio;
+am_gpio_init(&gpio, &config);
+
+// 使用
+am_gpio_write(gpio, 1);</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- 开发计划 -->
+        <div class="section">
+            <h2>5. 开发计划（9 个阶段）</h2>
+            <div class="timeline">
+                <div class="timeline-item completed">
+                    <strong>阶段一：NuttX 移植</strong> <span class="badge badge-success">已完成</span>
+                    <p>创建 MH22xx 芯片 BSP 和 MH22D3MRU 板级支持包</p>
+                </div>
+                <div class="timeline-item">
+                    <strong>阶段二：外设驱动开发</strong> <span class="badge badge-info">待开发</span>
+                    <p>SPI, I2C, ADC, DAC, CAN, USB 等驱动（主/从模式）</p>
+                </div>
+                <div class="timeline-item">
+                    <strong>阶段三：FreeRTOS 代码复用</strong> <span class="badge badge-info">待开发</span>
+                    <p>复用已有的 FreeRTOS HAL 代码</p>
+                </div>
+                <div class="timeline-item">
+                    <strong>阶段四：应用框架 API</strong> <span class="badge badge-info">待开发</span>
+                    <p>统一的外设 API 接口（am_* 前缀）</p>
+                </div>
+                <div class="timeline-item">
+                    <strong>阶段五：动态 Shell 系统</strong> <span class="badge badge-info">待开发</span>
+                    <p>多接口支持（UART/USB/Telnet/BLE），动态会话管理</p>
+                </div>
+                <div class="timeline-item">
+                    <strong>阶段六：LOG 系统</strong> <span class="badge badge-info">待开发</span>
+                    <p>可裁剪的日志系统，编译时和运行时控制</p>
+                </div>
+                <div class="timeline-item">
+                    <strong>阶段七：验证应用</strong> <span class="badge badge-info">待开发</span>
+                    <p>am_* 系列测试应用，覆盖所有外设</p>
+                </div>
+                <div class="timeline-item">
+                    <strong>阶段八：设备管理 + 引脚管理</strong> <span class="badge badge-info">待开发</span>
+                    <p>自动设备生命周期管理，引脚冲突检测</p>
+                </div>
+                <div class="timeline-item">
+                    <strong>阶段九：ArtinMicro 完全抽象层</strong> <span class="badge badge-info">待开发</span>
+                    <p>芯片无关 API，用户只感知 ArtinMicro 平台</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 已实现文件 -->
+        <div class="section">
+            <h2>6. 已实现文件清单</h2>
+            <h3>芯片 BSP (platforms/megahunt/mh22xx/)</h3>
+            <table>
+                <thead>
+                    <tr><th>文件</th><th>说明</th><th>状态</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>chip.h</code></td><td>内部头文件，定义中断数量</td><td><span class="badge badge-success">完成</span></td></tr>
+                    <tr><td><code>include/chip.h</code></td><td>NVIC 优先级常量</td><td><span class="badge badge-success">完成</span></td></tr>
+                    <tr><td><code>include/irq.h</code></td><td>71 个 IRQ 号定义</td><td><span class="badge badge-success">完成</span></td></tr>
+                    <tr><td><code>include/hardware/mh22xx_memorymap.h</code></td><td>外设基地址映射</td><td><span class="badge badge-success">完成</span></td></tr>
+                    <tr><td><code>include/hardware/mh22xx_uart.h</code></td><td>USART 寄存器定义</td><td><span class="badge badge-success">完成</span></td></tr>
+                    <tr><td><code>include/hardware/mh22xx_rcc.h</code></td><td>时钟控制寄存器</td><td><span class="badge badge-success">完成</span></td></tr>
+                    <tr><td><code>include/hardware/mh22xx_gpio.h</code></td><td>GPIO 寄存器定义</td><td><span class="badge badge-success">完成</span></td></tr>
+                    <tr><td><code>Make.defs</code></td><td>编译文件列表</td><td><span class="badge badge-success">完成</span></td></tr>
+                    <tr><td><code>Kconfig</code></td><td>芯片配置选项</td><td><span class="badge badge-success">完成</span></td></tr>
+                    <tr><td><code>mh22xx_start.c</code></td><td>复位入口 __start()</td><td><span class="badge badge-success">完成</span></td></tr>
+                    <tr><td><code>mh22xx_irq.c</code></td><td>NVIC 中断控制器</td><td><span class="badge badge-success">完成</span></td></tr>
+                    <tr><td><code>mh22xx_clockconfig.c</code></td><td>时钟树配置 (216MHz)</td><td><span class="badge badge-success">完成</span></td></tr>
+                    <tr><td><code>mh22xx_serial.c</code></td><td>UART 驱动 (12 个 ops)</td><td><span class="badge badge-success">完成</span></td></tr>
+                    <tr><td><code>mh22xx_lowputc.c</code></td><td>底层串口输出</td><td><span class="badge badge-success">完成</span></td></tr>
+                    <tr><td><code>mh22xx_timerisr.c</code></td><td>SysTick 定时器</td><td><span class="badge badge-success">完成</span></td></tr>
+                    <tr><td><code>mh22xx_dsp.c</code></td><td>FPU/DSP 协处理器</td><td><span class="badge badge-success">完成</span></td></tr>
+                    <tr><td><code>mh22xx_idle.c</code></td><td>idle 任务</td><td><span class="badge badge-success">完成</span></td></tr>
+                    <tr><td><code>mh22xx_gpio.c</code></td><td>GPIO 驱动</td><td><span class="badge badge-success">完成</span></td></tr>
+                </tbody>
+            </table>
+
+            <h3>板级支持 (board/mh22d3mru-evb/)</h3>
+            <table>
+                <thead>
+                    <tr><th>文件</th><th>说明</th><th>状态</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>configs/nsh/defconfig</code></td><td>NSH 配置文件</td><td><span class="badge badge-success">完成</span></td></tr>
+                    <tr><td><code>scripts/Make.defs</code></td><td>工具链配置</td><td><span class="badge badge-success">完成</span></td></tr>
+                    <tr><td><code>scripts/ld.script</code></td><td>链接脚本 (1024K Flash)</td><td><span class="badge badge-success">完成</span></td></tr>
+                    <tr><td><code>src/Makefile</code></td><td>板级构建</td><td><span class="badge badge-success">完成</span></td></tr>
+                    <tr><td><code>src/mh22xx_boot.c</code></td><td>板级初始化</td><td><span class="badge badge-success">完成</span></td></tr>
+                    <tr><td><code>src/mh22xx_bringup.c</code></td><td>设备注册</td><td><span class="badge badge-success">完成</span></td></tr>
+                    <tr><td><code>src/mh22xx_appinit.c</code></td><td>应用初始化</td><td><span class="badge badge-success">完成</span></td></tr>
+                    <tr><td><code>include/board.h</code></td><td>板级头文件</td><td><span class="badge badge-success">完成</span></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Git 仓库 -->
+        <div class="section">
+            <h2>7. Git 仓库配置</h2>
+            <div class="two-col">
+                <div>
+                    <h3>子模块</h3>
+                    <table>
+                        <tr><td><strong>NuttX</strong></td><td>apache/nuttx</td></tr>
+                        <tr><td><strong>Reference SDK</strong></td><td>huangembed/mh22xx_arm2d</td></tr>
+                    </table>
+                </div>
+                <div>
+                    <h3>本地配置</h3>
+                    <table>
+                        <tr><td><strong>用户名</strong></td><td>Ceytrain</td></tr>
+                        <tr><td><strong>邮箱</strong></td><td>Ceytrain@artinmicro.com</td></tr>
+                        <tr><td><strong>远程仓库</strong></td><td>无（仅本地）</td></tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 技术要点 -->
+        <div class="section">
+            <h2>8. 关键技术要点</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>FPU/DSP 协处理器</h4>
+                    <p>MH22xx 没有标准 ARM FPU，使用自研硬件协处理器 (0x50061000)，通过 AEABI stub 实现浮点运算加速。</p>
+                </div>
+                <div class="feature-card">
+                    <h4>NuttX Out-of-tree</h4>
+                    <p>使用 ARCH_CHIP_CUSTOM 和 ARCH_BOARD_CUSTOM 机制，NuttX 源码零修改。</p>
+                </div>
+                <div class="feature-card">
+                    <h4>时钟配置</h4>
+                    <p>HSI (8MHz) → PLL (x27) → SYSCLK (216MHz)，APB1=108MHz，APB2=216MHz。</p>
+                </div>
+                <div class="feature-card">
+                    <h4>串口驱动</h4>
+                    <p>完整实现 uart_ops_s 的 12 个必需操作，支持中断驱动模式。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 下一步 -->
+        <div class="section">
+            <h2>9. 下一步工作</h2>
+            <table>
+                <thead>
+                    <tr><th>优先级</th><th>任务</th><th>说明</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><span class="badge badge-warning">高</span></td><td>编译验证</td><td>尝试编译 NuttX，验证芯片移植正确性</td></tr>
+                    <tr><td><span class="badge badge-warning">高</span></td><td>串口测试</td><td>烧录到开发板，验证 NSH Shell 交互</td></tr>
+                    <tr><td><span class="badge badge-info">中</span></td><td>组件化重构</td><td>将驱动迁移到 components/ 目录结构</td></tr>
+                    <tr><td><span class="badge badge-info">中</span></td><td>GPIO/SPI/I2C 驱动</td><td>完善外设驱动开发</td></tr>
+                    <tr><td><span class="badge badge-primary">低</span></td><td>低代码平台设计</td><td>设计可视化配置界面</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 ArtinMicro. All rights reserved.</p>
+        <p>基于 NuttX RTOS 构建 | MEGAHUNT MH22xx 芯片系列</p>
+    </footer>
+</body>
+</html>
