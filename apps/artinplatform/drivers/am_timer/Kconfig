@@ -1,0 +1,5 @@
+config ARTINPLATFORM_AM_TIMER
+	bool "AM am_timer API"
+	default y if ARTINPLATFORM
+	---help---
+		am_timer API for MCU developers.

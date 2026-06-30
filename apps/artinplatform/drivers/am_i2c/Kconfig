@@ -1,0 +1,8 @@
+# apps/artinplatform/drivers/am_i2c/Kconfig
+
+config ARTINPLATFORM_AM_I2C
+	bool "AM I2C API"
+	default y if ARTINPLATFORM
+	---help---
+		I2C API for MCU developers.
+		Provides am_i2c_open/read/write.

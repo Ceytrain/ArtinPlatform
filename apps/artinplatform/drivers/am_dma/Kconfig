@@ -1,0 +1,5 @@
+config ARTINPLATFORM_AM_DMA
+	bool "AM am_dma API"
+	default y if ARTINPLATFORM
+	---help---
+		am_dma API for MCU developers.

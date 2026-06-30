@@ -1,0 +1,5 @@
+config ARTINPLATFORM_AM_CRYPTO
+	bool "AM am_crypto API"
+	default y if ARTINPLATFORM
+	---help---
+		am_crypto API for MCU developers.

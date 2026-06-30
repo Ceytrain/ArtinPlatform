@@ -1,0 +1,5 @@
+config ARTINPLATFORM_AM_RTC
+	bool "AM am_rtc API"
+	default y if ARTINPLATFORM
+	---help---
+		am_rtc API for MCU developers.

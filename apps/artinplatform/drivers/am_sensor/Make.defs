@@ -1,0 +1,3 @@
+ifeq ($(CONFIG_ARTINPLATFORM_AM_SENSOR),y)
+CSRCS += drivers/am_sensor/am_sensor.c
+endif

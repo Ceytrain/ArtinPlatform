@@ -1,0 +1,5 @@
+config ARTINPLATFORM_AM_PWM
+	bool "AM am_pwm API"
+	default y if ARTINPLATFORM
+	---help---
+		am_pwm API for MCU developers.

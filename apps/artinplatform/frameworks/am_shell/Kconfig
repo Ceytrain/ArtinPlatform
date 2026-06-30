@@ -1,0 +1,42 @@
+# components/frameworks/am_shell/Kconfig
+#
+# ArtinMicro Shell Framework Configuration
+
+config AM_SHELL
+	bool "ArtinMicro Shell Framework"
+	default y
+	---help---
+		Enable the ArtinMicro enhanced shell with multi-interface
+		support and built-in diagnostic commands.
+
+if AM_SHELL
+
+config AM_SHELL_UART
+	bool "UART interface"
+	default y
+
+config AM_SHELL_USB_CDC
+	bool "USB CDC interface"
+	default n
+
+config AM_SHELL_TELNET
+	bool "Telnet interface"
+	default n
+
+config AM_SHELL_CMD_GPIO
+	bool "GPIO diagnostic command"
+	default y
+
+config AM_SHELL_CMD_SPI
+	bool "SPI diagnostic command"
+	default y
+
+config AM_SHELL_CMD_I2C
+	bool "I2C diagnostic command"
+	default y
+
+config AM_SHELL_CMD_SYSTEM
+	bool "System info command"
+	default y
+
+endif # AM_SHELL

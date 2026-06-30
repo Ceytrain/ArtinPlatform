@@ -1,0 +1,8 @@
+# apps/artinplatform/drivers/am_spi/Kconfig
+
+config ARTINPLATFORM_AM_SPI
+	bool "AM SPI API"
+	default y if ARTINPLATFORM
+	---help---
+		SPI API for MCU developers.
+		Provides am_spi_open/transfer/close.

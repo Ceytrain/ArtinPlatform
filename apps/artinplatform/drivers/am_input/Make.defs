@@ -1,0 +1,3 @@
+ifeq ($(CONFIG_ARTINPLATFORM_AM_INPUT),y)
+CSRCS += drivers/am_input/am_input.c
+endif

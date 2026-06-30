@@ -1,0 +1,5 @@
+# apps/artinplatform/utils/am_crc/Make.defs
+
+ifeq ($(CONFIG_ARTINPLATFORM_AM_CRC),y)
+CSRCS += utils/am_crc/am_crc.c
+endif

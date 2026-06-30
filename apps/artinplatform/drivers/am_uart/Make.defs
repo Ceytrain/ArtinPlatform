@@ -1,0 +1,5 @@
+# apps/artinplatform/drivers/am_uart/Make.defs
+
+ifeq ($(CONFIG_ARTINPLATFORM_AM_UART),y)
+CSRCS += drivers/am_uart/am_uart.c
+endif

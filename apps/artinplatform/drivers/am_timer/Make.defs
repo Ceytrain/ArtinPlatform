@@ -1,0 +1,3 @@
+ifeq ($(CONFIG_ARTINPLATFORM_AM_TIMER),y)
+CSRCS += drivers/am_timer/am_timer.c
+endif

@@ -1,0 +1,5 @@
+config ARTINPLATFORM_AM_INPUT
+	bool "AM am_input API"
+	default y if ARTINPLATFORM
+	---help---
+		am_input API for MCU developers.

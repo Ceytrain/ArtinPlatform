@@ -1,0 +1,5 @@
+config ARTINPLATFORM_AM_SENSOR
+	bool "AM am_sensor API"
+	default y if ARTINPLATFORM
+	---help---
+		am_sensor API for MCU developers.

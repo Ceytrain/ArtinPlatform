@@ -1,0 +1,5 @@
+config ARTINPLATFORM_AM_LED
+	bool "AM am_led API"
+	default y if ARTINPLATFORM
+	---help---
+		am_led API for MCU developers.

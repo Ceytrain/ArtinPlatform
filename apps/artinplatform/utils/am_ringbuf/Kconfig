@@ -1,0 +1,7 @@
+# apps/artinplatform/utils/am_ringbuf/Kconfig
+
+config ARTINPLATFORM_AM_RINGBUF
+	bool "AM Ring Buffer"
+	default y if ARTINPLATFORM
+	---help---
+		Ring buffer utility for FIFO data handling.

@@ -1,0 +1,5 @@
+# apps/artinplatform/drivers/am_i2c/Make.defs
+
+ifeq ($(CONFIG_ARTINPLATFORM_AM_I2C),y)
+CSRCS += drivers/am_i2c/am_i2c.c
+endif

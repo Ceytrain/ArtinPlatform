@@ -1,0 +1,5 @@
+# apps/artinplatform/frameworks/am_log/Make.defs
+
+ifeq ($(CONFIG_ARTINPLATFORM_AM_LOG),y)
+CSRCS += frameworks/am_log/am_log.c
+endif

@@ -1,0 +1,5 @@
+# apps/artinplatform/drivers/am_spi/Make.defs
+
+ifeq ($(CONFIG_ARTINPLATFORM_AM_SPI),y)
+CSRCS += drivers/am_spi/am_spi.c
+endif

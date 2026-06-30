@@ -1,0 +1,3 @@
+ifeq ($(CONFIG_ARTINPLATFORM_AM_QEI),y)
+CSRCS += drivers/am_qei/am_qei.c
+endif

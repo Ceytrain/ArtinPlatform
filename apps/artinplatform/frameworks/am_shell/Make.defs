@@ -1,0 +1,8 @@
+# apps/artinplatform/frameworks/am_shell/Make.defs
+
+ifeq ($(CONFIG_ARTINPLATFORM_AM_SHELL),y)
+CSRCS += frameworks/am_shell/am_shell.c
+ifeq ($(CONFIG_AM_SHELL_CMD_GPIO),y)
+CSRCS += frameworks/am_shell/am_cmd_gpio.c
+endif
+endif

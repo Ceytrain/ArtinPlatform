@@ -1,0 +1,5 @@
+config ARTINPLATFORM_AM_AUDIO
+	bool "AM am_audio API"
+	default y if ARTINPLATFORM
+	---help---
+		am_audio API for MCU developers.

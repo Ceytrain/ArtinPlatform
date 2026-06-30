@@ -1,0 +1,3 @@
+ifeq ($(CONFIG_ARTINPLATFORM_AM_CAN),y)
+CSRCS += drivers/am_can/am_can.c
+endif

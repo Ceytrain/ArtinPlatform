@@ -1,0 +1,3 @@
+ifeq ($(CONFIG_ARTINPLATFORM_AM_AUDIO),y)
+CSRCS += drivers/am_audio/am_audio.c
+endif

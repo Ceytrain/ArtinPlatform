@@ -1,0 +1,3 @@
+ifeq ($(CONFIG_ARTINPLATFORM_AM_WDT),y)
+CSRCS += drivers/am_wdt/am_wdt.c
+endif

@@ -1,0 +1,3 @@
+ifeq ($(CONFIG_ARTINPLATFORM_AM_PWM),y)
+CSRCS += drivers/am_pwm/am_pwm.c
+endif

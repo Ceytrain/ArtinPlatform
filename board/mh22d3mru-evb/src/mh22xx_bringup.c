@@ -3,9 +3,6 @@
  *
  * MH22D3MRU EVB Board Bring-Up
  *
- * This file registers device drivers and mounts filesystems after
- * the OS has started.
- *
  ****************************************************************************/
 
 /****************************************************************************
@@ -19,25 +16,35 @@
 #include "chip.h"
 
 /****************************************************************************
+ * External Function Prototypes
+ ****************************************************************************/
+
+extern int mh22xx_drivers_init(void);
+
+/****************************************************************************
  * Public Functions
  ****************************************************************************/
 
 /****************************************************************************
  * Name: board_app_initialize
- *
- * Description:
- *   This function is called from the NSH startup to initialize the
- *   board. It registers the serial console and any other devices.
- *
  ****************************************************************************/
 
 int board_app_initialize(uint32_t arg)
 {
-#ifdef CONFIG_UART_SERIAL_CONSOLE
-  /* Register the console UART */
+  int ret;
 
+#ifdef CONFIG_UART_SERIAL_CONSOLE
   syslog(LOG_INFO, "MH22D3MRU EVB: Initializing console on USART1\n");
 #endif
+
+  /* Register chip-specific driver implementations */
+
+  ret = mh22xx_drivers_init();
+  if (ret < 0)
+    {
+      syslog(LOG_ERR, "Failed to initialize MH22xx drivers\n");
+      return ret;
+    }
 
 #ifdef CONFIG_FS_PROCFS
   /* Mount procfs */

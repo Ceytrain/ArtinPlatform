@@ -1,0 +1,5 @@
+config ARTINPLATFORM_AM_USB
+	bool "AM am_usb API"
+	default y if ARTINPLATFORM
+	---help---
+		am_usb API for MCU developers.

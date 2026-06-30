@@ -1,0 +1,8 @@
+# apps/artinplatform/drivers/am_uart/Kconfig
+
+config ARTINPLATFORM_AM_UART
+	bool "AM UART API"
+	default y if ARTINPLATFORM
+	---help---
+		UART API for MCU developers.
+		Provides am_uart_open/read/write.

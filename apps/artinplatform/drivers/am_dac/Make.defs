@@ -1,0 +1,3 @@
+ifeq ($(CONFIG_ARTINPLATFORM_AM_DAC),y)
+CSRCS += drivers/am_dac/am_dac.c
+endif

@@ -1,0 +1,3 @@
+ifeq ($(CONFIG_ARTINPLATFORM_AM_DMA),y)
+CSRCS += drivers/am_dma/am_dma.c
+endif

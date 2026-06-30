@@ -1,0 +1,5 @@
+# apps/artinplatform/utils/am_ringbuf/Make.defs
+
+ifeq ($(CONFIG_ARTINPLATFORM_AM_RINGBUF),y)
+CSRCS += utils/am_ringbuf/am_ringbuf.c
+endif

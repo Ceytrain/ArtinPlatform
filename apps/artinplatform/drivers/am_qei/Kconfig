@@ -1,0 +1,5 @@
+config ARTINPLATFORM_AM_QEI
+	bool "AM am_qei API"
+	default y if ARTINPLATFORM
+	---help---
+		am_qei API for MCU developers.

@@ -1,0 +1,33 @@
+# components/frameworks/am_core/Kconfig
+#
+# ArtinMicro Core Framework Configuration
+
+config AM_CORE
+	bool "ArtinMicro Core Framework"
+	default y
+	---help---
+		Enable the ArtinMicro core framework providing unified
+		initialization and device management.
+
+if AM_CORE
+
+config AM_CORE_INIT_AUTO
+	bool "Auto initialization"
+	default y
+	---help---
+		Automatically call am_init() during system startup.
+
+config AM_CORE_DEVICE_MANAGER
+	bool "Device manager"
+	default y
+	---help---
+		Enable device lifecycle management with automatic
+		resource cleanup.
+
+config AM_CORE_PINMUX
+	bool "Pin multiplexing manager"
+	default y
+	---help---
+		Enable pin conflict detection and multiplexing management.
+
+endif # AM_CORE

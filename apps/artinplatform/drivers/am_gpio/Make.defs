@@ -1,0 +1,5 @@
+# apps/artinplatform/drivers/am_gpio/Make.defs
+
+ifeq ($(CONFIG_ARTINPLATFORM_AM_GPIO),y)
+CSRCS += drivers/am_gpio/am_gpio.c
+endif

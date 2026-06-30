@@ -1,0 +1,3 @@
+ifeq ($(CONFIG_ARTINPLATFORM_AM_LED),y)
+CSRCS += drivers/am_led/am_led.c
+endif

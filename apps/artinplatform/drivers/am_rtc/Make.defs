@@ -1,0 +1,3 @@
+ifeq ($(CONFIG_ARTINPLATFORM_AM_RTC),y)
+CSRCS += drivers/am_rtc/am_rtc.c
+endif

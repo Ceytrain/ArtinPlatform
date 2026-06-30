@@ -1,0 +1,8 @@
+# apps/artinplatform/drivers/am_gpio/Kconfig
+
+config ARTINPLATFORM_AM_GPIO
+	bool "AM GPIO API"
+	default y if ARTINPLATFORM
+	---help---
+		GPIO API for MCU developers.
+		Provides am_gpio_read/write/toggle.

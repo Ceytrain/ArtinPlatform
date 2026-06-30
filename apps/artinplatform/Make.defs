@@ -1,0 +1,3 @@
+# apps/artinplatform/Make.defs
+
+include $(APPDIR)/artinplatform/Makefile

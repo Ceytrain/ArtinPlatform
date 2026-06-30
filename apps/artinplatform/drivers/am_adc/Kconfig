@@ -1,0 +1,5 @@
+config ARTINPLATFORM_AM_ADC
+	bool "AM am_adc API"
+	default y if ARTINPLATFORM
+	---help---
+		am_adc API for MCU developers.

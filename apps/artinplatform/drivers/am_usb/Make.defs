@@ -1,0 +1,3 @@
+ifeq ($(CONFIG_ARTINPLATFORM_AM_USB),y)
+CSRCS += drivers/am_usb/am_usb.c
+endif

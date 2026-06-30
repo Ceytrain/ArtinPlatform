@@ -1,0 +1,42 @@
+# components/frameworks/am_log/Kconfig
+#
+# ArtinMicro Log System Configuration
+
+config AM_LOG
+	bool "ArtinMicro Log System"
+	default y
+	---help---
+		Enable the ArtinMicro configurable log system with
+		compile-time and runtime level control.
+
+if AM_LOG
+
+config AM_LOG_LEVEL_ERROR
+	bool "Enable ERROR level"
+	default y
+
+config AM_LOG_LEVEL_WARN
+	bool "Enable WARN level"
+	default y
+
+config AM_LOG_LEVEL_INFO
+	bool "Enable INFO level"
+	default y
+
+config AM_LOG_LEVEL_DEBUG
+	bool "Enable DEBUG level"
+	default n
+
+config AM_LOG_RAM_BUFFER
+	bool "RAM log buffer"
+	default n
+	---help---
+		Enable circular RAM buffer for log storage.
+		Useful for post-mortem analysis.
+
+config AM_LOG_RAM_BUFFER_SIZE
+	int "RAM buffer size (bytes)"
+	default 4096
+	depends on AM_LOG_RAM_BUFFER
+
+endif # AM_LOG

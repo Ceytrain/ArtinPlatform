@@ -1,0 +1,5 @@
+config ARTINPLATFORM_AM_WDT
+	bool "AM am_wdt API"
+	default y if ARTINPLATFORM
+	---help---
+		am_wdt API for MCU developers.

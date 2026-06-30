@@ -1,0 +1,48 @@
+# apps/artinplatform/Kconfig
+#
+# ArtinPlatform Framework Configuration
+
+menuconfig ARTINPLATFORM
+	bool "ArtinPlatform Framework"
+	default n
+	---help---
+		Enable the ArtinPlatform framework providing unified
+		GPIO, SPI, I2C, UART and other peripheral APIs.
+
+if ARTINPLATFORM
+
+menu "Frameworks"
+source "$(ARTINPLATFORM_DIR)/frameworks/am_core/Kconfig"
+source "$(ARTINPLATFORM_DIR)/frameworks/am_shell/Kconfig"
+source "$(ARTINPLATFORM_DIR)/frameworks/am_log/Kconfig"
+endmenu
+
+menu "Drivers"
+source "$(ARTINPLATFORM_DIR)/drivers/am_gpio/Kconfig"
+source "$(ARTINPLATFORM_DIR)/drivers/am_spi/Kconfig"
+source "$(ARTINPLATFORM_DIR)/drivers/am_i2c/Kconfig"
+source "$(ARTINPLATFORM_DIR)/drivers/am_uart/Kconfig"
+source "$(ARTINPLATFORM_DIR)/drivers/am_adc/Kconfig"
+source "$(ARTINPLATFORM_DIR)/drivers/am_dac/Kconfig"
+source "$(ARTINPLATFORM_DIR)/drivers/am_pwm/Kconfig"
+source "$(ARTINPLATFORM_DIR)/drivers/am_timer/Kconfig"
+source "$(ARTINPLATFORM_DIR)/drivers/am_wdt/Kconfig"
+source "$(ARTINPLATFORM_DIR)/drivers/am_rtc/Kconfig"
+source "$(ARTINPLATFORM_DIR)/drivers/am_can/Kconfig"
+source "$(ARTINPLATFORM_DIR)/drivers/am_usb/Kconfig"
+source "$(ARTINPLATFORM_DIR)/drivers/am_qei/Kconfig"
+source "$(ARTINPLATFORM_DIR)/drivers/am_led/Kconfig"
+source "$(ARTINPLATFORM_DIR)/drivers/am_input/Kconfig"
+source "$(ARTINPLATFORM_DIR)/drivers/am_sensor/Kconfig"
+source "$(ARTINPLATFORM_DIR)/drivers/am_audio/Kconfig"
+source "$(ARTINPLATFORM_DIR)/drivers/am_dma/Kconfig"
+source "$(ARTINPLATFORM_DIR)/drivers/am_crypto/Kconfig"
+source "$(ARTINPLATFORM_DIR)/drivers/am_mtd/Kconfig"
+endmenu
+
+menu "Utilities"
+source "$(ARTINPLATFORM_DIR)/utils/am_ringbuf/Kconfig"
+source "$(ARTINPLATFORM_DIR)/utils/am_crc/Kconfig"
+endmenu
+
+endif # ARTINPLATFORM

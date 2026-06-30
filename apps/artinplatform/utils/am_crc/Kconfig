@@ -1,0 +1,7 @@
+# apps/artinplatform/utils/am_crc/Kconfig
+
+config ARTINPLATFORM_AM_CRC
+	bool "AM CRC Calculator"
+	default y if ARTINPLATFORM
+	---help---
+		CRC calculation utilities supporting CRC-8, CRC-16, CRC-32.

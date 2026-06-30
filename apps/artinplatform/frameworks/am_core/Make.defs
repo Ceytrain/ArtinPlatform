@@ -1,0 +1,7 @@
+# apps/artinplatform/frameworks/am_core/Make.defs
+
+ifeq ($(CONFIG_ARTINPLATFORM_AM_CORE),y)
+CSRCS += frameworks/am_core/am_init.c
+CSRCS += frameworks/am_core/am_device.c
+CSRCS += frameworks/am_core/am_pinmux.c
+endif

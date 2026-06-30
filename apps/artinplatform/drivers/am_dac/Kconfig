@@ -1,0 +1,5 @@
+config ARTINPLATFORM_AM_DAC
+	bool "AM am_dac API"
+	default y if ARTINPLATFORM
+	---help---
+		am_dac API for MCU developers.
