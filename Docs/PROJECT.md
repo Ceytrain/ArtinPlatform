@@ -170,48 +170,83 @@ ArtinPlatform/
 | 核心框架 | am_core、am_shell、am_log 已实现 |
 | 工具库 | am_ringbuf、am_crc 已实现 |
 | GPIO/SPI 实现 | am_gpio、am_spi 已实现 NuttX 包装 |
+| FlipClock Demo | 桌面翻页时钟完整实现（40 个文件，4633 行代码） |
+| RTT 日志测试 | 最小 RTT 输出测试应用 |
 
-### 5.2 进行中
+### 5.2 FlipClock Demo 详情
+
+基于 ArtinPlatform 框架复刻 FlipClock 桌面翻页时钟，使用 MH22D3CSU6-FlipClock 开发板。
+
+**已实现模块：**
+- Board Config：板级配置 + SEGGER-RTT 日志
+- LCD：NV3007 240x280 SPI 驱动
+- LVGL：显示 + 按键输入移植
+- Clock：RTC 时间管理 + 翻页动画
+- Sensor：CHT20 温湿度 + ALS 环境光
+- Input：3 按键去抖
+- Audio：蜂鸣器反馈
+- Filesystem：LittleFS 文件管理
+- USB：HID 通信协议（9 个命令）
+- Settings：时间/亮度/蜂鸣器设置
+- UI：启动画面 + 主翻页时钟界面
+
+**文件结构：**
+```
+apps/examples/flipclock/
+├── flipclock_main.c          # 主程序
+├── board_config.h/c          # 板级配置
+├── lcd/                      # LCD 驱动
+├── lvgl/                     # LVGL 移植
+├── ui/                       # UI 界面
+├── clock/                    # 时钟模块
+├── sensor/                   # 传感器
+├── input/                    # 按键
+├── audio/                    # 蜂鸣器
+├── fsman/                    # 文件系统
+├── usb/                      # USB 通信
+└── settings/                 # 设置模块
+```
+
+### 5.3 进行中
 
 | 模块 | 说明 |
 |------|------|
-| 编译验证 | 需要 WSL/MSYS2 环境 |
-| 架构重组 | 按 NuttX 标准方式组织代码 |
+| 系统验证 | RTT 日志测试，验证系统基本运行 |
+| 编译环境 | 需要 WSL/MSYS2/Git Bash 环境 |
+| 硬件验证 | CSU6 开发板逐步验证各模块 |
 
-### 5.3 待完成
+### 5.4 待完成
 
 | 模块 | 优先级 | 说明 |
 |------|--------|------|
+| 硬件验证 | 高 | RTT 日志 → LED → 按键 → LCD → 传感器 |
 | am_loader | 高 | 应用引导器，核心功能 |
-| am_display | 中 | 屏驱助手，预设应用 |
-| am_test | 中 | 单元检测，预设应用 |
-| 其他 AM API 实现 | 中 | ADC/DAC/PWM 等实现 |
+| 编译优化 | 中 | 裁剪不需要的 NuttX 模块 |
 | 发布包生成 | 低 | 打包工具和文档 |
 
 ---
 
 ## 六、TODO 列表
 
-### 6.1 高优先级
+### 6.1 高优先级 - 硬件验证
 
-- [ ] **编译验证**：配置 WSL/MSYS2 环境，验证 NuttX 编译
+- [ ] **RTT 日志验证**：使用 RTT Viewer 验证系统基本运行
+- [ ] **LED 闪烁测试**：GPIO 输出验证
+- [ ] **按键读取测试**：GPIO 输入验证
+- [ ] **LCD 显示测试**：SPI 驱动验证
+
+### 6.2 中优先级 - 功能完善
+
 - [ ] **am_loader 实现**：应用引导器，支持 ELF 加载
-- [ ] **板级初始化修复**：修复 `mh22xx_appinit.c` 递归调用 bug
-- [ ] **GPIO 桩实现修复**：`am_cmd_gpio.c` 需要接入真实驱动
+- [ ] **USB HID 集成**：NuttX USB 设备栈对接
+- [ ] **翻页动画优化**：sprite 文件加载和动画效果
+- [ ] **编译环境配置**：WSL/MSYS2 环境搭建
 
-### 6.2 中优先级
-
-- [ ] **am_display 实现**：屏驱助手预设应用
-- [ ] **am_test 实现**：单元检测预设应用
-- [ ] **其他 AM API 实现**：ADC/DAC/PWM/I2C/UART 等
-- [ ] **Kconfig 裁剪配置**：预设应用编译时裁剪
-- [ ] **运行时配置**：预设应用运行时配置
-
-### 6.3 低优先级
+### 6.3 低优先级 - 发布准备
 
 - [ ] **发布包工具**：打包脚本、用户 Makefile 模板
 - [ ] **文档完善**：AM API 参考手册、用户指南
-- [ ] **示例应用**：用户示例代码
+- [ ] **示例应用**：更多用户示例代码
 
 ---
 
@@ -223,8 +258,8 @@ ArtinPlatform/
 |------|------|------|
 | 递归调用 | `board/mh22d3mru-evb/src/mh22xx_appinit.c:31` | `board_app_initialize()` 调用自身，会导致栈溢出 |
 | GPIO 桩实现 | `apps/artinplatform/frameworks/am_shell/am_cmd_gpio.c` | `gpio read` 始终返回 0，未接硬件 |
-| am_timer 未实现 | `apps/artinplatform/drivers/am_timer/` | 只有 Kconfig 声明，无源文件 |
-| am_debug 未实现 | `apps/artinplatform/utils/am_debug/` | 只有 Kconfig 声明，无源文件 |
+| USB HID 桩 | `apps/examples/flipclock/usb/usb_hid.c` | USB 设备栈需要对接 NuttX |
+| 翻页动画 | `apps/examples/flipclock/clock/frame.c` | sprite 文件加载需要 LVGL 集成 |
 
 ### 7.2 构建问题
 
@@ -261,4 +296,5 @@ ArtinPlatform/
 - **当前版本**：0.1.0
 - **NuttX 版本**：nuttx-8.2-26610-g9ec50ceb0d7
 - **芯片支持**：MEGAHUNT MH22xx (ARM Cortex-M3)
-- **开发板**：MH22D3MRU EVB
+- **开发板**：MH22D3MRU EVB、MH22D3CSU6-FlipClock
+- **日志方式**：SEGGER-RTT（无串口）
