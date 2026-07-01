@@ -1,0 +1,22 @@
+config EXAMPLES_FLIPCLOCK
+	tristate "FlipClock Demo"
+	default n
+	depends on ARTINPLATFORM
+	---help---
+		FlipClock desktop clock/monitor demo application.
+
+if EXAMPLES_FLIPCLOCK
+
+config FLIPCLOCK_USE_LVGL
+	bool "Enable LVGL UI"
+	default y
+
+config FLIPCLOCK_USE_USB
+	bool "Enable USB HID communication"
+	default y
+
+config FLIPCLOCK_USE_LFS
+	bool "Enable LittleFS file system"
+	default y
+
+endif
