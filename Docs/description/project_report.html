@@ -44,7 +44,7 @@
     <header>
         <h1>ArtinMicro 开发平台</h1>
         <p>基于 NuttX RTOS 的芯片无关开发平台</p>
-        <p>报告生成时间：2026-06-30</p>
+        <p>报告更新时间：2026-07-01</p>
     </header>
 
     <div class="container">
@@ -322,19 +322,68 @@ am_gpio_write(gpio, 1);</code></pre>
             </div>
         </div>
 
+        <!-- FlipClock Demo -->
+        <div class="section">
+            <h2>9. FlipClock Demo 应用</h2>
+            <p>基于 ArtinPlatform 框架复刻 FlipClock 桌面翻页时钟/PC 状态监控器。使用 MH22D3CSU6-FlipClock 开发板，通过 SEGGER-RTT 进行日志输出（无串口）。</p>
+            
+            <h3>已实现模块（40 个文件，4633 行代码）</h3>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>LCD 显示</h4>
+                    <p>NV3007 240x280 SPI 驱动，支持翻页动画</p>
+                </div>
+                <div class="feature-card">
+                    <h4>LVGL 界面</h4>
+                    <p>8.x 图形库，启动画面 + 主翻页时钟</p>
+                </div>
+                <div class="feature-card">
+                    <h4>时钟模块</h4>
+                    <p>RTC 时间管理 + 翻页动画控制</p>
+                </div>
+                <div class="feature-card">
+                    <h4>温湿度传感器</h4>
+                    <p>CHT20 I2C 传感器，自动检测连接</p>
+                </div>
+                <div class="feature-card">
+                    <h4>环境光传感器</h4>
+                    <p>ALS-PT19 ADC 采样，自动亮度调节</p>
+                </div>
+                <div class="feature-card">
+                    <h4>USB HID 通信</h4>
+                    <p>PC 通信协议，支持文件下载/时间同步</p>
+                </div>
+            </div>
+
+            <h3>文件结构</h3>
+            <div class="architecture">apps/examples/flipclock/
+├── flipclock_main.c          # 主程序入口
+├── board_config.h/c          # 板级配置 + RTT 日志
+├── lcd/                      # NV3007 LCD 驱动
+├── lvgl/                     # LVGL 显示 + 输入移植
+├── ui/                       # UI 界面（启动/主屏幕）
+├── clock/                    # 时钟 + 翻页动画
+├── sensor/                   # CHT20 温湿度 + ALS 光感
+├── input/                    # 3 按键去抖
+├── audio/                    # 蜂鸣器反馈
+├── fsman/                    # LittleFS 文件管理
+├── usb/                      # USB HID 协议（9 命令）
+└── settings/                 # 时间/亮度/蜂鸣器设置</div>
+        </div>
+
         <!-- 下一步 -->
         <div class="section">
-            <h2>9. 下一步工作</h2>
+            <h2>10. 下一步工作</h2>
             <table>
                 <thead>
                     <tr><th>优先级</th><th>任务</th><th>说明</th></tr>
                 </thead>
                 <tbody>
-                    <tr><td><span class="badge badge-warning">高</span></td><td>编译验证</td><td>尝试编译 NuttX，验证芯片移植正确性</td></tr>
-                    <tr><td><span class="badge badge-warning">高</span></td><td>串口测试</td><td>烧录到开发板，验证 NSH Shell 交互</td></tr>
-                    <tr><td><span class="badge badge-info">中</span></td><td>组件化重构</td><td>将驱动迁移到 components/ 目录结构</td></tr>
-                    <tr><td><span class="badge badge-info">中</span></td><td>GPIO/SPI/I2C 驱动</td><td>完善外设驱动开发</td></tr>
-                    <tr><td><span class="badge badge-primary">低</span></td><td>低代码平台设计</td><td>设计可视化配置界面</td></tr>
+                    <tr><td><span class="badge badge-warning">高</span></td><td>RTT 日志验证</td><td>使用 RTT Viewer 验证系统基本运行</td></tr>
+                    <tr><td><span class="badge badge-warning">高</span></td><td>LED 闪烁测试</td><td>GPIO 输出验证</td></tr>
+                    <tr><td><span class="badge badge-warning">高</span></td><td>LCD 显示测试</td><td>SPI 驱动验证</td></tr>
+                    <tr><td><span class="badge badge-info">中</span></td><td>USB HID 集成</td><td>NuttX USB 设备栈对接</td></tr>
+                    <tr><td><span class="badge badge-info">中</span></td><td>翻页动画优化</td><td>sprite 文件加载和动画效果</td></tr>
                 </tbody>
             </table>
         </div>
